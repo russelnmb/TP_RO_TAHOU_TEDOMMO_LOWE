@@ -15,28 +15,28 @@ import heapq
 
 print("PREMIERE TÂCHE")
 
-# Génération du graphe aléatoire
-n = 250
-proba = 0.03
-random.seed(0)
+# Initialisation du graphe vide
+graphe = {}
 
-graphe = {i: {} for i in range(n)}
+# Lecture du fichier contacts.csv
+with open("contacts.csv", newline="") as f:
+    reader = csv.reader(f)
+    for row in reader:
+        i = int(row[0])
+        j = int(row[1])
+        w = int(row[2])
 
-for i in range(n):
-    for j in range(i + 1, n):
-        if random.random() < proba:
-            w = random.randint(1, 6)
-            graphe[i][j] = w
-            graphe[j][i] = w
+        # Ajouter les sommets s'ils n'existent pas encore
+        if i not in graphe:
+            graphe[i] = {}
+        if j not in graphe:
+            graphe[j] = {}
 
-# Sauvegarde du graphe dans un fichier CSV
-with open("contacts.csv", "w", newline="") as f:
-    e = csv.writer(f)
-    for i in range(n):
-        for j, w in graphe[i].items():
-            if i < j:
-                e.writerow([i, j, w])
-print("Fichier contacts.csv créé avec succès !")
+        # Ajouter l'arête
+        graphe[i][j] = w
+        graphe[j][i] = w  # graphe non orienté
+
+print("Graphe chargé depuis contacts.csv avec", len(graphe), "sommets.")
 
 # 1. Calcul des degrés et distribution
 degres = {s: len(voisins) for s, voisins in graphe.items()}

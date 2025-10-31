@@ -7,8 +7,8 @@
 
 ## Fichiers
 - `TP_RO.py` : Code source des deux tâches à implémenter
-- `contacts.csv` : Fichier généré automatiquement contenant les 250 sommets ainsi que leurs arêtes
-- `contacts_removed.csv` : Fichier du nouveau graphe après suppression des 10 sommets trouvés dans la première tâche. Ce fichier est égalemen*t généré.
+- `contacts.csv` : Fichier contenant les 250 sommets ainsi que leurs arêtes
+- `contacts_removed.csv` : Fichier du nouveau graphe après suppression des 10 sommets trouvés dans la première tâche. Ce fichier est généré automatiquement.
 
 ## Exécution
 Pré-requis: Avoir Python installé dans l'ordinateur
@@ -17,4 +17,4 @@ Pré-requis: Avoir Python installé dans l'ordinateur
 2. Exécuter la commande
 python TP_RO.py
 
-Les fichiers `contacts.csv` et `contacts_removed.csv` seront automatiquement générés. L'exécution des deux tâches, à savoir les différentes questions relatives, apparaîtrons dans le terminal bien délimitées
+Les fichiers`contacts_removed.csv` est automatiquement généré. L'exécution des deux tâches, à savoir les différentes questions relatives, apparaîtrons dans le terminal bien délimitées
